@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Education — Student Innovation Platform</title>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="main-nav">
+    <!-- Brand Logo -->
+    <div class="brand" onclick="handleBrandLogoClick()">
+      <div class="brand-icon" data-art="logo"></div>
+      <span>Smart Education</span>
+    </div>
+
+    <!-- Navigation Links removed (accessible from left sidebar) -->
+    <div id="app-nav-links" style="display: none;"></div>
+
+    <!-- Right Side Actions: For Unauthenticated (Login/Register) -->
+    <div id="nav-auth-section">
+      <button class="btn btn-primary btn-sm" id="nav-auth-btn" onclick="navigateTo('screen-login'); setAuthTab('login')">
+        Login
+      </button>
+    </div>
+
+    <!-- Right Side Actions: For Authenticated App Pages -->
+    <div class="nav-right" id="nav-user-section" style="display: none;">
+      <!-- Notifications Bell Icon -->
+      <div class="notification-bell" onclick="toggleNotificationsDropdown()" title="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="badge-dot"></span>
+      </div>
+
+      <!-- Notifications Dropdown Popup -->
+      <div class="notifications-dropdown-card" id="notifications-dropdown-card">
+        <h6 style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Reminders & Alerts</h6>
+        <div style="font-size: 0.85rem; color: var(--text-heading); line-height: 1.4;">
+          <strong>New lesson added in Data Structures</strong>
+          <span style="display:block; font-size: 0.75rem; color: var(--text-secondary);">2h ago</span>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-heading); line-height: 1.4;">
+          <strong>Quiz due on Friday (Data Structures)</strong>
+          <span style="display:block; font-size: 0.75rem; color: var(--text-secondary);">Due at 6:00 PM</span>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-heading); line-height: 1.4;">
+          <strong>Personalize your learning</strong>
+          <span style="display:block; font-size: 0.75rem; color: var(--text-secondary);">Update your interest topics</span>
+        </div>
+      </div>
+
+      <!-- User Profile Menu Pill -->
+      <div class="user-profile-menu" onclick="toggleUserDropdown()">
+        <div class="user-avatar" id="nav-user-avatar">D</div>
+        <span class="user-name" id="nav-username-text">Delisha</span>
+        <span class="dropdown-arrow">▼</span>
+      </div>
+
+      <!-- User Profile Dropdown Card -->
+      <div class="profile-dropdown-card" id="profile-dropdown-card">
+        <div class="profile-dropdown-item" onclick="navigateTo('screen-courses'); toggleUserDropdown();">
+          <span>📚</span> Explore Courses
+        </div>
+        <div class="profile-dropdown-item" onclick="navigateTo('screen-progress'); toggleUserDropdown();">
+          <span>📊</span> My Progress
+        </div>
+        <div class="profile-dropdown-item" onclick="navigateTo('screen-interests'); toggleUserDropdown();">
+          <span>🎯</span> Update Interests
+        </div>
+        <div style="height: 1px; background: var(--border-color); margin: 4px 0;"></div>
+        <div class="profile-dropdown-item" onclick="logoutUser()">
+          <span>🚪</span> Logout
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN APP CONTAINER (HOUSES THE SCREENS)
+       ======================================================================== -->
+  <main class="app-container">
+
+    <!-- ======================================================================
+         SCREEN 8: LOGIN / CREATE ACCOUNT (EXACT REFERENCE REPLICATION)
+         ====================================================================== -->
+    <section class="screen active" id="screen-login">
+      <!-- Abstract Background Waves & Curves -->
+      <div class="login-bg-decor" aria-hidden="true">
+        <div class="login-wave-top-right"></div>
+        <div class="login-wave-bottom-right"></div>
+        <svg class="login-right-curve-line" viewBox="0 0 320 500" fill="none">
+          <path d="M290 20 C190 120, 260 270, 90 380 C40 412, 20 460, 10 495" stroke="#D5C6FC" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Minimal Top Header -->
+      <div class="login-top-header">
+        <div class="login-top-brand" onclick="navigateTo('screen-landing')">
+          <div class="login-top-logo" data-art="logo"></div>
+          <span>Smart Education</span>
+        </div>
+        <button type="button" class="login-top-pill-btn" onclick="setAuthTab('login'); document.getElementById('auth-email-input')?.focus();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span>Login</span>
+        </button>
+      </div>
+
+      <div class="auth-screen-wrapper">
+        <!-- Left Decorative Section -->
+        <div class="login-left-decor" aria-hidden="true">
+          <!-- Subtle Lavender Dot Matrix -->
+          <div class="login-dots-grid">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="login-tagline-block">
+            <div class="login-handwritten">Learn &bull; Practice &bull; Grow</div>
+            <svg class="login-handwritten-underline" viewBox="0 0 260 18" fill="none">
+              <path d="M6 13 C80 4, 175 4, 254 11" stroke="#B79FF8" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <p class="login-companion-sub">
+              Your Smart Learning<br>Companion
+              <svg class="login-heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7650ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </p>
+          </div>
+
+          <div class="login-left-books-art" data-art="heroBooks"></div>
+        </div>
+
+        <!-- Center (Slightly Right) Auth Card -->
+        <div class="glass-card auth-card">
+          <!-- Logo & Title -->
+          <div class="auth-brand">
+            <div class="brand-icon" data-art="logo"></div>
+            <span class="auth-brand-title">Smart Education</span>
+          </div>
+
+          <!-- Log In / Create Account Tabs -->
+          <div class="auth-tabs-row">
+            <div class="auth-tab-btn active" id="tab-login-btn" onclick="setAuthTab('login')">Log In</div>
+            <div class="auth-tab-btn" id="tab-create-btn" onclick="setAuthTab('create')">Create Account</div>
+          </div>
+
+          <!-- Validation Alert Container -->
+          <div class="auth-alert" id="auth-alert-box"></div>
+
+          <!-- Quick Demo Login Pill for evaluators -->
+          <div class="demo-account-hint" id="demo-hint-box">
+            <div class="demo-hint-left">
+              <svg class="demo-users-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <div class="demo-credentials-text">
+                Demo: <span>delisha@college.edu</span> / <span>password123</span>
+              </div>
+            </div>
+            <button type="button" class="btn-demo-fill" onclick="autoFillDemoAccount()">⚡ Auto-Fill</button>
+          </div>
+
+          <!-- Auth Form -->
+          <form class="auth-form" onsubmit="handleAuthSubmit(event)">
+            <!-- Full Name field (For Create Account only) -->
+            <div class="form-group" id="group-name-field" style="display: none;">
+              <label class="form-label">Full Name *</label>
+              <div class="input-container">
+                <span class="input-left-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input type="text" class="auth-input has-left-icon" id="auth-name-input" placeholder="Enter your full name">
+              </div>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email Address *</span>
+              </label>
+              <div class="input-container">
+                <span class="input-left-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <input type="email" class="auth-input has-left-icon" id="auth-email-input" placeholder="Enter your college email" value="delisha@college.edu" required>
+              </div>
+            </div>
+
+            <!-- Password field -->
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Password *</span>
+              </label>
+              <div class="input-container">
+                <span class="input-left-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" class="auth-input has-left-icon has-right-icon" id="auth-password-input" placeholder="Enter your password" value="password123" required>
+                <span class="eye-toggle-btn" onclick="togglePasswordVisibility()" title="Show/Hide Password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Confirm Password (For Create Account only) -->
+            <div class="form-group" id="group-confirm-pwd-field" style="display: none;">
+              <label class="form-label">Confirm Password *</label>
+              <div class="input-container">
+                <span class="input-left-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" class="auth-input has-left-icon" id="auth-confirm-password-input" placeholder="Confirm your password">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary login-submit-btn" id="auth-submit-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+              <span>Log In</span>
+            </button>
+          </form>
+
+          <p class="auth-footer-text" id="auth-footer-prompt" onclick="setAuthTab(activeAuthTab === 'login' ? 'create' : 'login')">
+            Don't have an account? <span>Create one</span>
+          </p>
+        </div>
+
+        <!-- Right-Side Decorations (Glowing Lightbulb + Floating Video Card) -->
+        <div class="login-right-decor" aria-hidden="true">
+          <!-- Glowing Yellow Lightbulb -->
+          <div class="login-lightbulb-float">
+            <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
+              <!-- Rays -->
+              <line x1="50" y1="6" x2="50" y2="15" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="22" y1="16" x2="29" y2="23" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="78" y1="16" x2="71" y2="23" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="12" y1="42" x2="21" y2="44" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="88" y1="42" x2="79" y2="44" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Bulb Glass -->
+              <path d="M50 22 C34 22 24 33 24 47 C24 57 31 63 35 70 L65 70 C69 63 76 57 76 47 C76 33 66 22 50 22 Z" fill="url(#bulbGlow)"/>
+              <!-- Filament -->
+              <path d="M43 68 L43 52 C43 48 47 46 50 50 C53 46 57 48 57 52 L57 68" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <!-- Purple Screw Base -->
+              <rect x="37" y="70" width="26" height="6" rx="3" fill="#7650ED"/>
+              <rect x="39" y="77" width="22" height="5" rx="2.5" fill="#5B36D6"/>
+              <path d="M43 83 L57 83 C56 87 53 89 50 89 C47 89 44 87 43 83 Z" fill="#4328A8"/>
+              <defs>
+                <radialGradient id="bulbGlow" cx="45%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="55%" stop-color="#FACC15"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Floating Video-Learning Card -->
+          <div class="login-video-card-float">
+            <div class="video-float-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+            </div>
+            <div class="video-float-lines">
+              <span class="vf-line l1"></span>
+              <span class="vf-line l2"></span>
+              <span class="vf-line l3"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 9: INTEREST SELECTION (SHOWN ON FIRST VISIT / ONBOARDING)
+         ====================================================================== -->
+    <section class="screen" id="screen-interests">
+      <div class="interests-screen-wrapper">
+        <div class="glass-card interests-main-card">
+          <!-- Left Column: Interests Form -->
+          <div class="interests-left-col">
+            <h2>Welcome to Smart Education! 🎓</h2>
+            <p>Help us personalize your learning experience. Select topics you want to explore:</p>
+
+            <!-- Multi-Select Interest Tags -->
+            <div class="interests-chips-grid">
+              <div class="interest-tag-pill selected" data-interest="Programming" onclick="toggleInterestChip(this)">Programming</div>
+              <div class="interest-tag-pill" data-interest="Data Structures" onclick="toggleInterestChip(this)">Data Structures</div>
+              <div class="interest-tag-pill" data-interest="Web Development" onclick="toggleInterestChip(this)">Web Development</div>
+              <div class="interest-tag-pill" data-interest="AI & ML" onclick="toggleInterestChip(this)">AI & ML</div>
+              <div class="interest-tag-pill" data-interest="Databases" onclick="toggleInterestChip(this)">Databases</div>
+              <div class="interest-tag-pill" data-interest="Mathematics" onclick="toggleInterestChip(this)">Mathematics</div>
+              <div class="interest-tag-pill" data-interest="Electronics" onclick="toggleInterestChip(this)">Electronics</div>
+              <div class="interest-tag-pill" data-interest="Cloud" onclick="toggleInterestChip(this)">Cloud</div>
+              <div class="interest-tag-pill" data-interest="Cybersecurity" onclick="toggleInterestChip(this)">Cybersecurity</div>
+              <div class="interest-tag-pill" data-interest="Communication Skills" onclick="toggleInterestChip(this)">Communication Skills</div>
+              <div class="interest-tag-pill" data-interest="Aptitude" onclick="toggleInterestChip(this)">Aptitude</div>
+            </div>
+
+            <!-- Difficulty Level Selection -->
+            <div class="difficulty-section">
+              <span class="difficulty-label">Select your difficulty level:</span>
+              <div class="difficulty-options-row">
+                <div class="diff-pill selected" data-diff="Beginner" onclick="selectDifficultyLevel(this)">Beginner</div>
+                <div class="diff-pill" data-diff="Intermediate" onclick="selectDifficultyLevel(this)">Intermediate</div>
+                <div class="diff-pill" data-diff="Advanced" onclick="selectDifficultyLevel(this)">Advanced</div>
+              </div>
+            </div>
+
+            <!-- Actions Row -->
+            <div class="interests-actions-row">
+              <button class="btn btn-primary" onclick="saveInterestsAndProceed()">
+                Continue &rarr;
+              </button>
+              <span class="skip-link" onclick="skipInterestsAndProceed()">Skip for now</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Clipboard with checkmarks & Clock Art -->
+          <div class="interests-right-art" data-art="clipboardClock"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: COURSES (MAIN LEARNING PAGE)
+         ====================================================================== -->
+    <section class="screen" id="screen-courses">
+      <!-- Greeting Banner -->
+      <div class="courses-welcome-banner">
+        <div>
+          <h2>Welcome, <span id="courses-user-name">Delisha</span>! 👏</h2>
+          <p>Explore your courses, learn with notes & videos, and test your knowledge with quizzes.</p>
+        </div>
+        <div style="font-size: 2.2rem;">🎓</div>
+      </div>
+
+      <!-- Personalized Recommended Courses based on Selected Interests -->
+      <div class="recommended-section" id="courses-recommended-section">
+        <div class="recommended-section-head">
+          <h4><span>⭐</span> Recommended for you (Based on your interests)</h4>
+          <span class="link-all" onclick="navigateTo('screen-interests')">Update Interests &rarr;</span>
+        </div>
+        <div class="recommended-courses-grid" id="courses-recommended-grid">
+          <!-- Dynamically populated via renderRecommendedCourses() -->
+        </div>
+      </div>
+
+      <!-- Header & Search -->
+      <div class="courses-header" style="margin-top: 10px;">
+        <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--text-heading); margin-bottom: 6px;">All Courses</h3>
+        <p>Pick any course to access comprehensive notes, video lessons, and interactive quizzes.</p>
+      </div>
+
+      <!-- Search courses input -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="courses-search-input" placeholder="Search courses by title or topic...">
+      </div>
+
+      <!-- Filter Chips Row -->
+      <div class="chips-scroll-row">
+        <button class="chip course-filter-chip active" data-category="All">All</button>
+        <button class="chip course-filter-chip" data-category="Programming">Programming</button>
+        <button class="chip course-filter-chip" data-category="Data Structures">Data Structures</button>
+        <button class="chip course-filter-chip" data-category="Web Dev">Web Dev</button>
+        <button class="chip course-filter-chip" data-category="AI & ML">AI & ML</button>
+        <button class="chip course-filter-chip" data-category="Databases">Databases</button>
+        <button class="chip course-filter-chip" data-category="Mathematics">Mathematics</button>
+      </div>
+
+      <!-- Layout Grid (Courses Grid + Reminders Sidebar) -->
+      <div class="courses-layout-grid">
+        <!-- Courses Cards Grid (Left) -->
+        <div class="courses-cards-grid" id="courses-grid-container">
+          <!-- Dynamically populated via renderCoursesList() -->
+        </div>
+
+        <!-- Reminders Sidebar (Right) with Gold Stars -->
+        <div>
+          <div class="glass-card reminders-card-star">
+            <h5 style="font-size: 1.05rem; font-weight: 700; color: var(--text-heading); display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--primary)">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              Reminders
+            </h5>
+            <div class="reminder-list">
+              <div class="reminder-star-item">
+                <span class="star-icon">★</span>
+                <div>
+                  <p>Python quiz due today, 6:00 PM</p>
+                </div>
+              </div>
+              <div class="reminder-star-item">
+                <span class="star-icon">★</span>
+                <div>
+                  <p>Finish "Flexbox and grid" video tomorrow</p>
+                </div>
+              </div>
+              <div class="reminder-star-item">
+                <span class="star-icon">★</span>
+                <div>
+                  <p>Revise SQL joins Friday</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: COURSE DETAILS (NOTES, VIDEOS, QUIZ TABS)
+         ====================================================================== -->
+    <section class="screen" id="screen-course-details">
+      <!-- Top Bar: Back Link & Tabs -->
+      <div class="course-details-topbar">
+        <div class="back-link" onclick="navigateTo('screen-courses')">
+          <span>&larr;</span> Back to Courses
+        </div>
+        <div class="tab-pill-group">
+          <div class="tab-pill active" data-tab="notes" onclick="switchCourseTab('notes')">Notes</div>
+          <div class="tab-pill" data-tab="videos" onclick="switchCourseTab('videos')">Videos</div>
+          <div class="tab-pill" data-tab="quiz" onclick="switchCourseTab('quiz')">Quiz</div>
+        </div>
+      </div>
+
+      <!-- Main Container: Laptop Art Left, Details Right -->
+      <div class="glass-card course-details-container">
+        <!-- Left: Laptop with Code and Plant -->
+        <div class="course-art-card" data-art="courseLaptop"></div>
+
+        <!-- Right: Course Information -->
+        <div class="course-details-right">
+          <div class="course-details-title-row">
+            <h3 id="course-details-title">Python for Beginners</h3>
+            <div style="display: flex; gap: 8px; margin-top: 4px;">
+              <span class="badge" id="course-details-category">Programming</span>
+              <span class="badge badge-mint" id="course-details-level">Beginner</span>
+            </div>
+          </div>
+
+          <p class="course-details-desc" id="course-details-desc">
+            Start your coding journey with Python! This course covers the basics of Python programming, from variables and data types to loops and functions.
+          </p>
+
+          <!-- Course Progress Bar -->
+          <div class="course-progress-section">
+            <div class="course-progress-label-row">
+              <span>Course Progress <span class="course-status-pill" id="course-details-status-pill" style="display: none;">Completed 🎉</span></span>
+              <span id="course-details-progress-text">45%</span>
+            </div>
+            <div class="progress-container">
+              <div class="progress-fill" id="course-details-progress-fill" style="width: 45%;"></div>
+            </div>
+          </div>
+
+          <!-- Lessons Checklist (Click a lesson to view content, or click icon to toggle complete) -->
+          <div>
+            <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-heading); margin-bottom: 6px;">Course Lessons (Click a lesson to study):</div>
+            <div class="lessons-list" id="course-details-lessons-list">
+              <!-- Dynamically populated via populateCourseDetails() -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: INTERACTIVE NOTES & LESSON CONTENT -->
+      <div class="glass-card tab-content-area" id="tab-content-notes">
+        <div class="notes-header-row">
+          <div class="notes-title-group">
+            <span class="notes-title-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <h4 class="notes-heading-title" id="notes-title">Notes: Core Concepts</h4>
+          </div>
+
+          <div class="notes-header-actions">
+            <button type="button" class="btn-completion-toggle incomplete" id="btn-lesson-completion" onclick="toggleActiveLessonCompletion()">
+              <span>○</span> Mark as Completed
+            </button>
+            <button type="button" class="btn-completion-toggle incomplete" id="btn-notes-completion" onclick="toggleCurrentNotesCompletion()">
+              <span>○</span> Mark Notes as Completed
+            </button>
+            <button type="button" class="notes-icon-btn" id="btn-notes-bookmark" onclick="toggleLessonBookmark()" title="Bookmark this lesson note" aria-label="Bookmark lesson note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+            <button type="button" class="notes-collapse-btn" id="btn-notes-collapse" onclick="toggleNotesCollapse()" title="Expand or collapse notes">
+              <span id="notes-collapse-label">Collapse</span>
+              <span id="notes-collapse-arrow">▴</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="notes-collapsible-body" id="notes-collapsible-body">
+          <!-- Key Concept Highlight -->
+          <div class="notes-concept-callout">
+            <div class="notes-concept-icon" aria-hidden="true">💡</div>
+            <div>
+              <div class="notes-concept-label">Key Concept</div>
+              <p class="notes-concept-text" id="notes-key-concept">
+                Welcome to the structured notes for this module.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bullet Takeaways -->
+          <div class="notes-section-block" id="notes-bullets-block">
+            <h5 class="notes-section-heading">Key Points</h5>
+            <ul class="notes-bullets-list" id="notes-bullets-list">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+
+          <!-- Syntax Code Block -->
+          <div class="notes-section-block" id="notes-syntax-block">
+            <h5 class="notes-section-heading">Syntax</h5>
+            <div class="code-block-wrapper">
+              <button type="button" class="code-copy-btn" onclick="copyCodeSnippet('notes-syntax-display', this)">
+                ❐ Copy
+              </button>
+              <pre class="notes-code-box" id="notes-syntax-display"># Syntax preview</pre>
+            </div>
+          </div>
+
+          <!-- Example Code Block & Expected Output -->
+          <div class="notes-section-block">
+            <h5 class="notes-section-heading">Example</h5>
+            <div class="code-block-wrapper">
+              <button type="button" class="code-copy-btn" onclick="copyCodeSnippet('notes-code-display', this)">
+                ❐ Copy
+              </button>
+              <pre class="notes-code-box" id="notes-code-display"># Sample Syntax and Logic</pre>
+            </div>
+
+            <div class="notes-output-box" id="notes-expected-output-box">
+              <span class="notes-output-label">Expected Output:</span>
+              <code class="notes-output-value" id="notes-expected-output">Hello World!</code>
+            </div>
+          </div>
+
+          <!-- Try It Yourself / Interactive Code Playground -->
+          <div class="try-code-banner">
+            <div class="try-code-left">
+              <div class="try-code-badge-icon">&lt;/&gt;</div>
+              <div>
+                <div class="try-code-title">Try it Yourself!</div>
+                <div class="try-code-sub" id="try-code-prompt">Edit the example code below and preview a simulated output.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-playground" onclick="toggleCodePlayground()">
+              &lt;/&gt; Try Code &rarr;
+            </button>
+          </div>
+
+          <!-- Expandable Dark Code Playground -->
+          <div class="code-playground-panel" id="code-playground-panel" style="display: none;">
+            <div class="playground-toolbar">
+              <span class="playground-toolbar-title">Interactive Code Playground (Editable)</span>
+              <div class="playground-toolbar-actions">
+                <button type="button" class="playground-btn-secondary" onclick="resetPlaygroundCode()">↺ Reset</button>
+                <button type="button" class="playground-btn-primary" onclick="runSimulatedPlayground()">▶ Preview Output</button>
+              </div>
+            </div>
+            <textarea class="playground-editor" id="playground-code-editor" spellcheck="false" rows="7"></textarea>
+            <div class="playground-output-area">
+              <div class="playground-output-header">
+                <span id="playground-output-badge">Simulated Preview Output</span>
+                <span class="playground-output-note">Browser-side simulation (no remote compiler)</span>
+              </div>
+              <pre class="playground-output-pre" id="playground-output-pre">Click "Preview Output" to see the simulated result.</pre>
+            </div>
+          </div>
+
+          <!-- Next-step / Completion Banner -->
+          <div class="lesson-next-banner" id="lesson-next-banner" style="display: none;">
+            <div class="lesson-next-banner-text" id="lesson-next-banner-text">
+              ✓ Lesson completed! Ready to continue?
+            </div>
+            <div class="lesson-next-banner-actions" id="lesson-next-banner-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="goToNextLesson()">Continue to Next Lesson &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Navigation Footer -->
+        <div class="lesson-nav-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-prev-lesson" onclick="goToPrevLesson()">
+            &larr; Previous Lesson
+          </button>
+          <span class="lesson-nav-indicator" id="lesson-nav-indicator">Lesson 1 of 5</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-next-lesson" onclick="goToNextLesson()">
+            Next Lesson &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: VIDEOS WITH YOUTUBE & INTERACTIVE PLAYER -->
+      <div class="glass-card tab-content-area" id="tab-content-videos" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h4 style="font-size: 1.25rem; font-weight: 800; color: var(--text-heading);" id="video-section-title">Video Lecture: Interactive Walkthrough</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;" id="video-section-desc">Watch the curated lecture for this course and mark videos complete as you go.</p>
+          </div>
+          <button type="button" class="btn-completion-toggle incomplete" id="btn-video-completion" onclick="toggleCurrentVideoCompletion()">
+            <span>○</span> Mark Video as Completed
+          </button>
+        </div>
+
+        <!-- Video Player (YouTube Embed) -->
+        <div class="video-player-container">
+          <div class="video-embed-wrap" id="video-embed-wrap">
+            <iframe
+              id="course-youtube-iframe"
+              title="Course Video Lecture"
+              src=""
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-playback-bar">
+            <span style="font-weight: 700;" id="video-now-playing-title">Lesson 1: Introduction &amp; Fundamentals</span>
+            <a id="video-youtube-fallback-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style="margin-left: auto; color: #C4B5FD; font-weight: 600; text-decoration: underline;">
+              Open on YouTube &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Video Playlist -->
+        <div class="video-playlist-box">
+          <h5 style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); margin-top: 14px;">Course Video Playlist:</h5>
+          <div id="video-playlist-list">
+            <!-- Dynamically populated per course -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 22px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchCourseTab('quiz')">
+            Take Module Quiz &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUIZ SECTION -->
+      <div class="glass-card tab-content-area" id="tab-content-quiz" style="display: none;">
+        <div style="text-align: center; max-width: 580px; margin: 0 auto; padding: 20px 0;">
+          <div style="font-size: 2.8rem; margin-bottom: 12px;">📝</div>
+          <h4 style="font-size: 1.4rem; font-weight: 800; color: var(--text-heading); margin-bottom: 8px;" id="quiz-tab-title">Module Evaluation Quiz</h4>
+          <p style="color: var(--text-secondary); margin-bottom: 22px; line-height: 1.6;" id="quiz-tab-desc">
+            Ready to test what you've learned? This quiz contains 20 multiple-choice questions. Score at least 60% to validate your understanding and boost your course progress!
+          </p>
+
+          <div style="display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; flex-wrap: wrap;">
+            <div class="quiz-stat-chip" id="quiz-tab-question-count">Questions: 20</div>
+            <div class="quiz-stat-chip">Passing Score: 60%</div>
+            <div class="quiz-stat-chip" id="quiz-tab-best-score">Best: 0%</div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="startCourseQuiz()">
+            Start Quiz Now &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 5: QUIZ (EVALUATION ENGINE)
+         ====================================================================== -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-screen-wrapper" id="quiz-screen-wrapper">
+        <!-- Active Quiz Content Box -->
+        <div class="glass-card quiz-card" id="quiz-active-box">
+          <!-- Quiz Header: Question step & Score -->
+          <div class="quiz-header-row">
+            <div class="quiz-progress-side">
+              <span class="quiz-step-title" id="quiz-step-title">Question 1 of 20</span>
+              <div class="progress-container" style="max-width: 280px;">
+                <div class="progress-fill" id="quiz-progress-fill" style="width: 5%;"></div>
+              </div>
+            </div>
+            <div class="quiz-score-pill" id="quiz-score-pill">Score: 0</div>
+          </div>
+
+          <!-- Question Text -->
+          <div class="quiz-question-text" id="quiz-question-text">
+            Which of the following is a correct Python output?
+          </div>
+
+          <!-- Options List (Radio choices) -->
+          <div class="quiz-options-list" id="quiz-options-list">
+            <!-- Dynamically populated via renderQuizQuestion() -->
+          </div>
+
+          <!-- Navigation Footer Buttons -->
+          <div class="quiz-footer-row">
+            <button class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()">
+              &larr; Previous
+            </button>
+            <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Results Stage (Shown after completion) -->
+        <div class="quiz-result-stage" id="quiz-result-box" style="display: none;">
+          <!-- Left Decorative Column -->
+          <div class="quiz-result-decor-left">
+            <div class="quiz-speech-bubble" id="quiz-speech-bubble">
+              You're doing great!
+            </div>
+            <div class="quiz-decor-sparkles" aria-hidden="true">
+              <span class="q-sparkle q-sp-1">✦</span>
+              <span class="q-sparkle q-sp-2">★</span>
+              <span class="q-sparkle q-sp-3">✦</span>
+            </div>
+            <div class="quiz-books-art" id="quiz-result-books-art"></div>
+          </div>
+
+          <!-- Main Result Card -->
+          <div class="quiz-result-card">
+            <!-- Subtle Celebration Sparkles -->
+            <div class="quiz-card-confetti" aria-hidden="true">
+              <span class="q-conf q-c1">✦</span>
+              <span class="q-conf q-c2">★</span>
+              <span class="q-conf q-c3">✦</span>
+            </div>
+
+            <!-- Top Section: Circular Progress Ring + Performance Heading -->
+            <div class="quiz-result-top">
+              <div class="quiz-score-ring-wrap">
+                <div class="quiz-ring-star-badge" id="quiz-result-star-badge" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="url(#quizGoldStar)" stroke="#F59E0B" stroke-width="0.8" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="quizGoldStar" x1="2" y1="2" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FDE68A"/>
+                        <stop offset="55%" stop-color="#FBBF24"/>
+                        <stop offset="100%" stop-color="#F59E0B"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <svg class="quiz-score-ring-svg" width="148" height="148" viewBox="0 0 148 148">
+                  <defs>
+                    <linearGradient id="quizRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#A78BFA"/>
+                      <stop offset="100%" stop-color="#6E44E8"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="quiz-ring-track" cx="74" cy="74" r="60" fill="none" stroke="#EDE8FE" stroke-width="11"/>
+                  <circle class="quiz-ring-progress" id="quiz-ring-progress" cx="74" cy="74" r="60" fill="none" stroke="url(#quizRingGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="376.99" transform="rotate(-90 74 74)"/>
+                </svg>
+                <div class="quiz-ring-inner">
+                  <span class="quiz-ring-score" id="result-score-number">0</span>
+                  <span class="quiz-ring-total">/100</span>
+                </div>
+              </div>
+
+              <div class="quiz-result-heading-wrap">
+                <h2 class="quiz-result-title" id="result-title">Excellent! Topic Completed 🎉</h2>
+                <p class="quiz-result-subtitle" id="result-subtitle">Great job! You've demonstrated a good understanding of this topic.</p>
+              </div>
+            </div>
+
+            <!-- Middle Section: 3 Statistics Cards -->
+            <div class="quiz-result-stats-grid">
+              <div class="quiz-stat-card">
+                <div class="quiz-stat-icon green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="quiz-stat-info">
+                  <span class="quiz-stat-label">Correct Answers</span>
+                  <strong class="quiz-stat-value" id="result-correct-count">0 / 5</strong>
+                </div>
+              </div>
+
+              <div class="quiz-stat-card">
+                <div class="quiz-stat-icon red">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="quiz-stat-info">
+                  <span class="quiz-stat-label">Incorrect Answers</span>
+                  <strong class="quiz-stat-value" id="result-incorrect-count">0 / 5</strong>
+                </div>
+              </div>
+
+              <div class="quiz-stat-card">
+                <div class="quiz-stat-icon purple">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="13" width="4" height="7" rx="1.2"></rect>
+                    <rect x="10" y="8" width="4" height="12" rx="1.2"></rect>
+                    <rect x="16" y="4" width="4" height="16" rx="1.2"></rect>
+                  </svg>
+                </div>
+                <div class="quiz-stat-info">
+                  <span class="quiz-stat-label">Score</span>
+                  <strong class="quiz-stat-value" id="result-score-fraction">0 / 100</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommendation Card -->
+            <div class="quiz-recommendation-card" id="quiz-recommendation-card">
+              <div class="quiz-rec-icon" id="quiz-rec-icon">
+                <!-- Populated dynamically (Trophy or Book SVG) -->
+              </div>
+              <div class="quiz-rec-body">
+                <div class="quiz-rec-meta">
+                  <span class="quiz-rec-label" id="quiz-rec-label">Next Recommended Topic</span>
+                  <span class="quiz-rec-pill" id="quiz-rec-pill">Next Lesson</span>
+                </div>
+                <h4 class="quiz-rec-title" id="quiz-rec-title">Functions in Python</h4>
+                <p class="quiz-rec-desc" id="quiz-rec-desc">Learn about functions, their syntax and how to use them effectively.</p>
+              </div>
+              <button type="button" class="quiz-rec-btn" id="quiz-rec-btn" onclick="handleQuizNextAction()">
+                Continue to Next Topic &rarr;
+              </button>
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="quiz-result-actions">
+              <button type="button" class="quiz-action-pill" onclick="navigateTo('screen-progress')">
+                <span class="quiz-action-icon purple-bars">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="13" width="4" height="7" rx="1"></rect>
+                    <rect x="10" y="8" width="4" height="12" rx="1"></rect>
+                    <rect x="16" y="4" width="4" height="16" rx="1"></rect>
+                  </svg>
+                </span>
+                <span>View My Progress</span>
+              </button>
+
+              <button type="button" class="quiz-action-pill" id="quiz-explore-btn" onclick="handleQuizExploreAction()">
+                <span class="quiz-action-icon purple-play">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 5 19 12 7 19 7 5"></polygon>
+                  </svg>
+                </span>
+                <span id="quiz-explore-label">Explore Next Lesson</span>
+              </button>
+
+              <button type="button" class="quiz-action-pill" onclick="resetQuiz()">
+                <span class="quiz-action-icon purple-refresh">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </span>
+                <span>Retake Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 6: MY PROGRESS (EXACT REFERENCE LAYOUT)
+         ====================================================================== -->
+    <section class="screen" id="screen-progress">
+      <!-- Top Header with Icon, Title, Subtitle & Books/Cap Art -->
+      <div class="progress-screen-header">
+        <div class="progress-header-left">
+          <div class="progress-header-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="13" width="4" height="7" rx="1.5"></rect>
+              <rect x="10" y="8" width="4" height="12" rx="1.5"></rect>
+              <rect x="16" y="4" width="4" height="16" rx="1.5"></rect>
+            </svg>
+          </div>
+          <div>
+            <h2>My Progress</h2>
+            <p>Track your learning journey and see how far you've come!</p>
+          </div>
+        </div>
+        <div class="progress-header-art" data-art="heroBooks"></div>
+      </div>
+
+      <!-- Top Statistics Section (4 Cards) -->
+      <div class="progress-top-stats-grid">
+        <!-- Card 1: Overall Progress with Circular Ring -->
+        <div class="glass-card progress-overall-card lift-hover">
+          <div class="progress-ring-wrapper">
+            <svg class="progress-ring-burst" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B49DF8" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="3" x2="10" y2="8"></line>
+              <line x1="5" y1="8" x2="9" y2="11"></line>
+              <line x1="3" y1="15" x2="8" y2="15"></line>
+            </svg>
+            <svg class="progress-ring-svg" width="128" height="128" viewBox="0 0 128 128">
+              <defs>
+                <linearGradient id="progressRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"></stop>
+                  <stop offset="100%" stop-color="#6B3FE4"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-track" cx="64" cy="64" r="52" stroke-width="11"></circle>
+              <circle class="progress-ring-arc" id="overall-progress-ring-arc" cx="64" cy="64" r="52" stroke-width="11" stroke="url(#progressRingGrad)" stroke-dasharray="326.73" stroke-dashoffset="81.68"></circle>
+            </svg>
+            <div class="progress-ring-center">
+              <span class="progress-ring-pct" id="overall-progress-percentage-text">75%</span>
+              <span class="progress-ring-sub">Completed</span>
+            </div>
+          </div>
+
+          <div class="progress-overall-info">
+            <h4>Overall Progress</h4>
+            <p id="overall-progress-goal-text">You've completed 75% of your learning goal!</p>
+            <button class="btn btn-primary btn-sm progress-keep-going-btn" onclick="navigateTo('screen-courses')">
+              Keep Going &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Courses Enrolled -->
+        <div class="glass-card progress-mini-stat-card lift-hover">
+          <div class="mini-stat-icon-circle purple">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="7 4 20 12 7 20 7 4"></polygon>
+            </svg>
+          </div>
+          <span class="mini-stat-val" id="stat-courses-enrolled-count">9</span>
+          <span class="mini-stat-label">Courses Enrolled</span>
+        </div>
+
+        <!-- Card 3: Courses Completed -->
+        <div class="glass-card progress-mini-stat-card lift-hover">
+          <div class="mini-stat-icon-circle mint">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="mini-stat-val" id="stat-courses-completed-count">7</span>
+          <span class="mini-stat-label">Courses Completed</span>
+        </div>
+
+        <!-- Card 4: Quiz Average -->
+        <div class="glass-card progress-mini-stat-card lift-hover">
+          <div class="mini-stat-icon-circle gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 4h-2V2H8v2H6C4.9 4 4 4.9 4 6v2c0 2.21 1.79 4 4 4h.28c.61 1.51 1.94 2.66 3.55 2.94V18H9v2h6v-2h-2.83v-3.06c1.61-.28 2.94-1.43 3.55-2.94H16c2.21 0 4-1.79 4-4V6c0-1.1-.9-2-2-2zM6 8V6h2v4c-1.1 0-2-.9-2-2zm12 0c0 1.1-.9 2-2 2V6h2v2z"></path>
+            </svg>
+          </div>
+          <span class="mini-stat-val" id="stat-avg-score-val">85%</span>
+          <span class="mini-stat-label">Quiz Average</span>
+        </div>
+      </div>
+
+      <!-- Bottom Grid: Progress Overview Chart (Left) + Recent Activity (Right) -->
+      <div class="progress-bottom-grid">
+        <!-- Progress Overview Graph Card -->
+        <div class="glass-card progress-overview-card">
+          <div class="progress-card-head">
+            <div class="progress-card-title-wrap">
+              <div class="progress-title-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+              <h5>Progress Overview</h5>
+            </div>
+            <select id="progress-timeframe-select" class="progress-timeframe-select" onchange="renderProgressChart()" aria-label="Select Timeframe">
+              <option value="30">Last 30 Days</option>
+              <option value="14">Last 14 Days</option>
+              <option value="7">Last 7 Days</option>
+            </select>
+          </div>
+
+          <div class="progress-chart-wrapper" id="progress-overview-chart">
+            <!-- Dynamically rendered SVG Line Chart -->
+          </div>
+        </div>
+
+        <!-- Recent Activity Card -->
+        <div class="glass-card progress-recent-activity-card">
+          <div class="progress-card-head">
+            <div class="progress-card-title-wrap">
+              <div class="progress-title-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M12 7v5l3 3"></path>
+                </svg>
+              </div>
+              <h5>Recent Activity</h5>
+            </div>
+          </div>
+
+          <div class="progress-timeline-list" id="progress-recent-activity-list">
+            <!-- Dynamically populated via renderProgressStats() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 7: FULL DOUBT ASSISTANT PAGE (OPTIONAL FULLSCREEN VIEW)
+         ====================================================================== -->
+    <section class="screen" id="screen-doubt-assistant">
+      <div class="doubt-screen-header">
+        <div>
+          <h2>AI Doubt Assistant</h2>
+          <p>Ask anything about programming, algorithms, data structures or exams. Get instant help!</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="clearChatHistory()">
+          Clear Chat
+        </button>
+      </div>
+
+      <div class="doubt-layout-grid">
+        <!-- Left: Chat Window Card -->
+        <div class="glass-card doubt-chat-card">
+          <div class="chat-messages-container" id="chat-messages-list">
+            <!-- Messages populated via renderChatMessages() -->
+          </div>
+
+          <!-- Voice Recognition Status Banner -->
+          <div class="voice-status-bar" id="page-voice-status" style="display: none;" role="status" aria-live="polite"></div>
+
+          <!-- Chat Input Bar -->
+          <div class="chat-input-bar">
+            <select class="voice-lang-select" id="page-voice-lang" onchange="setVoiceLanguage(this.value)" title="Select voice input language" aria-label="Voice input language">
+              <option value="en-US">EN (US)</option>
+              <option value="en-IN">EN (IN)</option>
+              <option value="hi-IN">HI</option>
+              <option value="es-ES">ES</option>
+              <option value="fr-FR">FR</option>
+            </select>
+            <input type="text" class="chat-input" id="chat-input-field" placeholder="Type your question (e.g., 'explain loops in c')...">
+            <button type="button" class="mic-btn" id="page-mic-btn" onclick="toggleVoiceInput('chat-input-field', 'page')" title="Speak your doubt" aria-label="Voice input">
+              <svg class="mic-icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
+            <div class="send-btn" onclick="sendUserDoubt()" title="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Cute Robot with Laptop -->
+        <div class="robot-art-box" data-art="robot"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 1: WELCOME / LANDING PAGE (EXACT REFERENCE REPLICATION)
+         ====================================================================== -->
+    <section class="screen" id="screen-landing">
+      <!-- Decorative Lavender Wave Curves -->
+      <div class="landing-bg-decor" aria-hidden="true">
+        <div class="landing-curve-top-right"></div>
+        <div class="landing-curve-bottom-left"></div>
+      </div>
+
+      <div class="landing-page-inner">
+        <!-- Top-Left Login / Sign Up Pill -->
+        <div class="landing-top-bar">
+          <button class="landing-login-pill" onclick="navigateTo('screen-login')" title="Login or Sign Up">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+            </svg>
+            <span>Login / Sign Up</span>
+          </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="landing-hero">
+          <div class="hero-left">
+            <!-- Prominent Brand Logo + Smart Education + Tagline -->
+            <div class="landing-brand-lockup">
+              <div class="landing-brand-icon-box">
+                <div data-art="logo"></div>
+                <span class="brand-sparkle">✦</span>
+              </div>
+              <div class="landing-brand-wordmark">
+                <div class="landing-brand-name">Smart <span>Education</span></div>
+                <div class="landing-tagline-row">
+                  <span class="tagline-line"></span>
+                  <span class="tagline-text">Learn &bull; Practice &bull; Grow</span>
+                  <span class="tagline-line"></span>
+                </div>
+              </div>
+            </div>
+
+            <h1 class="landing-main-heading">Your Smart Learning<br>Companion</h1>
+
+            <p class="landing-intro-text">
+              A modern learning platform for college students, offering courses, notes, video lessons, quizzes and AI-powered doubt assistance &mdash; all in one place.
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary landing-cta-primary" onclick="handleLandingGetStarted()">
+                Get Started &rarr;
+              </button>
+              <button class="btn landing-cta-secondary" onclick="scrollToLandingFeatures()">
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-illustration-box" data-art="heroBooks"></div>
+        </div>
+
+        <!-- Bottom 4 Feature Cards -->
+        <div class="landing-features-grid" id="landing-features-row">
+          <div class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5"></polygon>
+              </svg>
+            </div>
+            <div class="landing-feature-copy">
+              <h4>Interactive Courses</h4>
+              <p>Learn at your own pace with engaging content.</p>
+            </div>
+          </div>
+
+          <div class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+              </svg>
+            </div>
+            <div class="landing-feature-copy">
+              <h4>Study Notes</h4>
+              <p>Access well-structured notes anytime.</p>
+            </div>
+          </div>
+
+          <div class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-8.5 13.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/>
+              </svg>
+            </div>
+            <div class="landing-feature-copy">
+              <h4>Quizzes &amp; Practice</h4>
+              <p>Test your knowledge with quizzes.</p>
+            </div>
+          </div>
+
+          <div class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM7.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+              </svg>
+            </div>
+            <div class="landing-feature-copy">
+              <h4>AI Doubt Assistant</h4>
+              <p>Get instant help for your doubts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Tagline -->
+        <div class="landing-footer-tagline">
+          <span class="footer-line"></span>
+          <span class="footer-cap-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 10.18v4C5 19.94 8.13 22 12 22s7-2.06 7-4.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </span>
+          <span class="footer-tagline-text">SMARTER LEARNING. BRIGHTER FUTURE.</span>
+          <span class="footer-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: DASHBOARD
+         ====================================================================== -->
+    <section class="screen" id="screen-dashboard">
+      <!-- Header Banner with Welcome & Book Art -->
+      <div class="dashboard-header">
+        <div>
+          <h2 id="dashboard-welcome-heading">Welcome back, Delisha! 👏</h2>
+          <p>Keep learning, keep growing!</p>
+        </div>
+        <div class="dashboard-header-art" data-art="dashboardBook"></div>
+      </div>
+
+      <!-- Dashboard Main Grid -->
+      <div class="dashboard-grid">
+        <!-- Main Column (Left) -->
+        <div class="dash-main-col">
+          <!-- Continue Learning -->
+          <div>
+            <div class="section-head">
+              <h4>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--primary)">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Continue learning
+              </h4>
+              <span class="link-all" onclick="navigateTo('screen-courses')">View all &rarr;</span>
+            </div>
+
+            <!-- Python Continue Card -->
+            <div class="glass-card continue-card lift-hover" onclick="openCourseDetails('python-beginners')">
+              <div class="continue-left">
+                <div class="course-icon-square" data-art="python"></div>
+                <div class="continue-info">
+                  <h5>Python for Beginners</h5>
+                  <span class="badge">Programming</span>
+                </div>
+              </div>
+              <div class="continue-right">
+                <div class="progress-container">
+                  <div class="progress-fill" id="dash-continue-prog-fill" style="width: 60%;"></div>
+                </div>
+                <span class="progress-number" id="dash-continue-prog-text">60%</span>
+                <div class="arrow-circle-btn" onclick="event.stopPropagation(); openCourseDetails('python-beginners')">
+                  &rarr;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended for you -->
+          <div>
+            <div class="section-head">
+              <h4>
+                <span>⭐</span> Recommended for you
+              </h4>
+            </div>
+            <div class="recommended-row">
+              <!-- Rec 1 -->
+              <div class="glass-card rec-card lift-hover" onclick="openCourseDetails('intro-ml')">
+                <div class="rec-icon" style="background: #FEE2E2;">
+                  <span style="font-size: 1.3rem;">🧠</span>
+                </div>
+                <div class="rec-details">
+                  <h6>Intro to Machine Learning</h6>
+                  <span class="badge" style="background: #FEE2E2; color: #DC2626;">AI & ML</span>
+                  <span class="badge badge-mint" style="margin-left: 4px;">Beginner</span>
+                </div>
+              </div>
+
+              <!-- Rec 2 -->
+              <div class="glass-card rec-card lift-hover" onclick="openCourseDetails('sql-databases')">
+                <div class="rec-icon" style="background: #E0E7FF;">
+                  <span style="font-size: 1.3rem;">🗄️</span>
+                </div>
+                <div class="rec-details">
+                  <h6>SQL and Databases</h6>
+                  <span class="badge" style="background: #E0E7FF; color: #4338CA;">Databases</span>
+                  <span class="badge badge-mint" style="margin-left: 4px;">Beginner</span>
+                </div>
+              </div>
+
+              <!-- Rec 3 -->
+              <div class="glass-card rec-card lift-hover" onclick="openCourseDetails('web-dev-basics')">
+                <div class="rec-icon" style="background: #FEF3C7;">
+                  <span style="font-size: 1.3rem; color: #D97706; font-weight: 800;">&lt;/&gt;</span>
+                </div>
+                <div class="rec-details">
+                  <h6>Web Development</h6>
+                  <span class="badge" style="background: #FEF3C7; color: #D97706;">Web Dev</span>
+                  <span class="badge" style="background: #EDE9FE; color: var(--primary); margin-left: 4px;">Intermediate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explore Subjects -->
+          <div>
+            <div class="section-head">
+              <h4>Explore subjects</h4>
+            </div>
+            <div class="subjects-row">
+              <div class="glass-card subject-tile lift-hover" onclick="activeCourseFilter='Programming'; navigateTo('screen-courses'); renderCoursesList();">
+                <div class="subject-icon" style="color: var(--primary); font-weight: 800;">&lt;/&gt;</div>
+                <span class="subject-name">Programming</span>
+                <span class="subject-count">(12)</span>
+              </div>
+              <div class="glass-card subject-tile lift-hover" onclick="activeCourseFilter='Data Structures'; navigateTo('screen-courses'); renderCoursesList();">
+                <div class="subject-icon">🌳</div>
+                <span class="subject-name">Data Structures</span>
+                <span class="subject-count">(8)</span>
+              </div>
+              <div class="glass-card subject-tile lift-hover" onclick="activeCourseFilter='Web Dev'; navigateTo('screen-courses'); renderCoursesList();">
+                <div class="subject-icon">🌐</div>
+                <span class="subject-name">Web Dev</span>
+                <span class="subject-count">(10)</span>
+              </div>
+              <div class="glass-card subject-tile lift-hover" onclick="activeCourseFilter='AI & ML'; navigateTo('screen-courses'); renderCoursesList();">
+                <div class="subject-icon">🤖</div>
+                <span class="subject-name">AI & ML</span>
+                <span class="subject-count">(7)</span>
+              </div>
+              <div class="glass-card subject-tile lift-hover" onclick="activeCourseFilter='Databases'; navigateTo('screen-courses'); renderCoursesList();">
+                <div class="subject-icon">🗄️</div>
+                <span class="subject-name">Databases</span>
+                <span class="subject-count">(6)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Column (Right) -->
+        <div class="dash-side-col">
+          <!-- Reminders Card -->
+          <div class="glass-card reminders-card">
+            <h5>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--primary)">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              Reminders
+            </h5>
+            <div class="reminder-list">
+              <div class="reminder-item">
+                <div class="reminder-dot"></div>
+                <div>
+                  <p>New lesson added in Data Structures</p>
+                  <span>2h ago</span>
+                </div>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-dot"></div>
+                <div>
+                  <p>Quiz due on Friday (Data Structures)</p>
+                </div>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-dot"></div>
+                <div>
+                  <p>Complete your profile</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keep Going Rocket Card -->
+          <div class="glass-card keep-going-card">
+            <h5>Keep going!</h5>
+            <p>You're doing great!</p>
+            <div class="rocket-art" data-art="rocket"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FLOATING AI DOUBT ASSISTANT WIDGET (ACCESSIBLE EVERYWHERE DURING LEARNING)
+       ======================================================================== -->
+  <div class="floating-doubt-btn" id="floating-doubt-btn" onclick="toggleFloatingDoubtAssistant()" title="Ask AI Doubt Assistant">
+    <div class="doubt-btn-pulse"></div>
+    <span>🤖 Ask Doubt</span>
+  </div>
+
+  <!-- Floating Chat Window Modal -->
+  <aside class="floating-doubt-modal" id="floating-doubt-modal" aria-label="AI Doubt Assistant">
+    <div class="floating-doubt-header">
+      <div class="floating-doubt-title">
+        <span style="font-size: 1.3rem;">🤖</span>
+        <div>
+          <h5>AI Doubt Assistant</h5>
+          <span class="floating-doubt-status"><span>●</span> Online • Instant Help</span>
+        </div>
+      </div>
+      <div class="floating-doubt-controls">
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearChatHistory()" style="padding: 4px 10px; font-size: 0.75rem;">Clear</button>
+        <div class="floating-doubt-close-btn" onclick="toggleFloatingDoubtAssistant()" title="Close Assistant">&times;</div>
+      </div>
+    </div>
+
+    <!-- Chat Messages Scroll Area -->
+    <div class="floating-doubt-body" id="floating-chat-messages-list">
+      <!-- Populated via renderChatMessages() -->
+    </div>
+
+    <!-- Quick Question Prompt Chips -->
+    <div class="floating-doubt-chips">
+      <div class="prompt-chip" onclick="askQuickPrompt('Explain loops in C')">Loops in C</div>
+      <div class="prompt-chip" onclick="askQuickPrompt('What is recursion?')">Recursion</div>
+      <div class="prompt-chip" onclick="askQuickPrompt('Stack vs Queue difference')">Stack vs Queue</div>
+      <div class="prompt-chip" onclick="askQuickPrompt('Python print syntax')">Python print</div>
+      <div class="prompt-chip" onclick="askQuickPrompt('Explain SQL Joins')">SQL Joins</div>
+    </div>
+
+    <!-- Voice Recognition Status Banner -->
+    <div class="voice-status-bar floating-voice-status" id="floating-voice-status" style="display: none;" role="status" aria-live="polite"></div>
+
+    <!-- Chat Input Bar -->
+    <div class="floating-doubt-footer">
+      <select class="voice-lang-select compact" id="floating-voice-lang" onchange="setVoiceLanguage(this.value)" title="Select voice input language" aria-label="Voice input language">
+        <option value="en-US">EN (US)</option>
+        <option value="en-IN">EN (IN)</option>
+        <option value="hi-IN">HI</option>
+        <option value="es-ES">ES</option>
+        <option value="fr-FR">FR</option>
+      </select>
+      <input type="text" class="chat-input" id="floating-chat-input" placeholder="Type your doubt..." onkeydown="if(event.key==='Enter') sendFloatingUserDoubt();">
+      <button type="button" class="mic-btn compact" id="floating-mic-btn" onclick="toggleVoiceInput('floating-chat-input', 'floating')" title="Speak your doubt" aria-label="Voice input">
+        <svg class="mic-icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </button>
+      <div class="send-btn" onclick="sendFloatingUserDoubt()" title="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       VERTICAL APPLICATION SIDEBAR (CHATGPT-STYLE LEFT NAVIGATION)
+       Full-height, fixed on left, grouped sections, pastel-purple theme
+       ======================================================================== -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main Navigation Sidebar">
+    <!-- Top: Smart Education Logo and Name -->
+    <div class="sidebar-header" onclick="handleBrandLogoClick()" title="Smart Education Home">
+      <div class="sidebar-brand-wrapper">
+        <div class="brand-icon" data-art="logo"></div>
+        <div class="sidebar-brand-text">
+          <span class="brand-name">Smart Education</span>
+          <span class="brand-badge">Learning Hub</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Navigation Area -->
+    <div class="sidebar-nav-container">
+      
+      <!-- Section 1: Account -->
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-heading">Account</div>
+        <nav class="sidebar-group-list">
+          <button class="sidebar-nav-item switcher-pill" data-target="screen-login" title="Login or Create Account">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span class="nav-item-text">Login / Sign Up</span>
+          </button>
+          
+          <button class="sidebar-nav-item switcher-pill" data-target="screen-interests" title="Select or Update Interests">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span class="nav-item-text">Select Interests</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Section 2: LEARNING -->
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-heading">LEARNING</div>
+        <nav class="sidebar-group-list">
+          <button class="sidebar-nav-item switcher-pill active" data-target="screen-courses" title="Explore Courses">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span class="nav-item-text">Courses</span>
+          </button>
+
+          <button class="sidebar-nav-item switcher-pill" data-target="screen-course-details" title="Course Lessons, Notes & Videos">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span class="nav-item-text">Course Details</span>
+          </button>
+
+          <button class="sidebar-nav-item switcher-pill" data-target="screen-quiz" title="Interactive Quizzes">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span class="nav-item-text">Quiz</span>
+          </button>
+
+          <button class="sidebar-nav-item switcher-pill" data-target="screen-progress" title="My Progress & Analytics">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span class="nav-item-text">My Progress</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Section 3: ANYTIME SUPPORT -->
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-heading">ANYTIME SUPPORT</div>
+        <nav class="sidebar-group-list">
+          <button class="sidebar-nav-item support-nav-item" id="sidebar-doubt-btn" onclick="openDoubtAssistantPanel()" title="Instant AI Doubt Solver">
+            <svg class="nav-item-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8.01" y2="16"></line>
+              <line x1="16" y1="16" x2="16.01" y2="16"></line>
+            </svg>
+            <span class="nav-item-text">AI Doubt Assistant</span>
+            <span class="doubt-pill-badge">24/7</span>
+          </button>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Sidebar Bottom User Profile (ChatGPT Style) -->
+    <div class="sidebar-footer" id="sidebar-user-footer" onclick="toggleUserDropdown()" title="Account Profile">
+      <div class="sidebar-user-avatar" id="sidebar-user-avatar">D</div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name" id="sidebar-user-name">Delisha</span>
+        <span class="sidebar-user-subtitle">Student Account</span>
+      </div>
+      <svg class="sidebar-user-dots" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="19" cy="12" r="1"></circle>
+        <circle cx="5" cy="12" r="1"></circle>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- Responsive overlay and mobile toggle button for smaller screens -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebarMenu(false)"></div>
+  <button class="sidebar-mobile-toggle" id="sidebar-toggle-btn" onclick="toggleSidebarMenu()" aria-label="Toggle Page Navigation">
+    <span id="sidebar-toggle-icon">☰</span>
+    <span class="sidebar-toggle-text">Menu</span>
+  </button>
+
+  <!-- Scripts -->
+  <script src="illustrations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
