@@ -29,7 +29,7 @@ The website follows this structured student journey:
 
 ---
 
-## 🧭 Left-Side Vertical Sidebar Navigation (ChatGPT-Style Layout)
+## 🧭 Left-Side Vertical Sidebar Navigation 
 
 The navigation bar is a full-height vertical sidebar fixed to the left, styled in the clean, grouped arrangement of ChatGPT with the Smart Education pastel-purple aesthetic:
 
